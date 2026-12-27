@@ -10,5 +10,4 @@ FROM alpine:3.24
 RUN adduser -D -u 10001 app
 COPY --from=build /app /app
 EXPOSE 8080
-USER app
 ENTRYPOINT ["/app"]

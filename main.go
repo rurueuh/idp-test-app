@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/md5"
 	"fmt"
 	"log"
 	"net/http"
@@ -15,6 +16,8 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
+
+	log.Printf("build id %x", md5.Sum([]byte(version)))
 
 	http.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
